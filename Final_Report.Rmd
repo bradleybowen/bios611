@@ -1,0 +1,71 @@
+---
+title: "Final Report"
+output: html_document
+date: "2026-11-29"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Introduction
+
+Major League Baseball is considered “America’s pastime” for its longstanding traditions, strategy, and consistency. However, it has recently become one of the most advanced sports in modeling and visualizations, called sabermetrics. Popularized through the movie “Moneyball”, baseball gameplay and strategy now heavily rely on statistical modeling and data analysis. Simultaneously, Major League Baseball has increased its ball tracking technologies to in order to better classify pitches and batter contact. In this project, I will utilize data from Major League Baseball to examine trends from September of the 2025 MLB season. 
+
+
+In my analysis, I focus on the pitcher Justin Verlander. Verlander is a right handed pitcher who played for the Detriot Tigers for 14 seasons, Houston Astros for one season, New York Mets for one season, and retired with the San Francisco Giants in 2025. For a pitcher, his career was extensive in the MLB, spanning 20 years, and was further recognized through his three Cy Young awards, 2006 Rookie of the Year, and 2011 overall MVP award. 
+
+https://www.espn.com/mlb/player/bio/_/id/6341/justin-verlander
+
+Justin Verlander was also well renowned for his consistent repertoire of pitches. Over his nearly 20 years playing in Major League Baseball, he consistently utilized a four-seam fastball, slider, curveball, changeup, and sweeper that exhibited similar characteristics. Since this was consistent across seasons, I wanted to explore to see if there were any patterns in how Verlander utilized his pitches in sequence. For example, when he pitched a strikeout, were there any common sequences that he utilized to accomplish this. 
+
+A sequence could look like the following:
+
+Pitch 1: Fastball, Pitch 2: Curveball, Pitch 3: Slider, Pitch 4: Curveball
+
+It is important to note that it a sequence of pitches may not have the same length because at-bats can vary in the number of pitches thrown. 
+
+
+## The Data
+
+Data for this analysis comes from baseballR, which is data from Major League Baseball sourced from baseballsavant.mlb.com, Baseball-Reference.com, and FanGraphs.com. The data contains 111,477 rows of pitch-by-pitch data from September of the 2025 MLB season. Available data provides metrics for every pitch including variables such as pitch type, speed, movement, as well as the batter and pitcher. The full dataset was filtered for Justin Verlander and contained 480 pitches from across five games in September 2025. Games Verlander pitched included September 6th, 12th, 17th, 22nd, and 29th. 
+
+why did I choose september
+was he a starting pitcher?
+
+## Introductory Analysis
+
+To understand Justin Verlander's
+
+
+In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. This is especially intriguing since we see that Verlander appears to have the fastball as his primary pitch. Not only does he  
+
+
+
+
+"2025-09-06" "2025-09-12" "2025-09-17" "2025-09-22" "2025-09-27"
+
+https://billpetti.github.io/baseballr/
+
+
+
+I first conducted initial visualizations ensure that pitch trends were 
+
+
+https://www.mlb.com/news/justin-verlander-return-to-form-breakdown
+
+
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
