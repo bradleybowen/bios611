@@ -21,28 +21,27 @@ distances <- adist(k_strings$sequence)
 n <- nrow(distances)
 perp <- max(2, min(30, floor((n - 1) / 3)))
 
-set.seed(123)
+#I did some more reading about perplexity: https://distill.pub/2016/misread-tsne/
+
+
+set.seed(360)
 tsne_out <- Rtsne(as.matrix(distances), is_distance = TRUE, perplexity = perp, check_duplicates = FALSE)
 
 tsne_df <- tibble(x = tsne_out$Y[, 1], y = tsne_out$Y[, 2], sequence = k_strings$sequence, n_pitches = k_strings$n_pitches)
 
-set.seed(123)
 km <- kmeans(tsne_out$Y, centers = 3, nstart = 25)
+
 tsne_df$cluster <- factor(km$cluster)
+
 k_strings$cluster <- factor(km$cluster)
 
 ggplot(tsne_df, aes(x = x, y = y, color = cluster)) +
   geom_point(size = 3, alpha = 0.85) +
-  theme_classic() +
-  labs(
-    title = "t-SNE & k-Means Clusters of Verlander Strikeout Sequences",
-    x = "t-SNE Dimension 1",
-    y = "t-SNE Dimension 2",
-    color = "Cluster"
-  )
+  labs(title = "tsne and k-means for JV strikeout seq", x = "tsne dim1", y = "tsne dim2", color = "cluster")+
+  theme_minimal()
 
 k_strings %>%
   group_by(cluster) %>% summarize(count = n(), avg_pitches = round(mean(n_pitches), 1), top_sequences = paste(head(sequence, 8), collapse = ", "),.groups = "drop" )
 
-
+ggplot(tsne_df, aes(x = x, y = y, label = sequence)) + geom_point(size=3) + geom_text(vjust = -2, size = 2) + theme_minimal()
 
