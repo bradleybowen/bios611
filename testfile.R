@@ -3,10 +3,12 @@ library(Rtsne)
 
 jv_data <- read_csv("data/pitcher_verlander.csv")
 
-k_abs <- jv_data %>% filter(events %in% c("strikeout", "strikeout_double_play")) %>% distinct(game_date, game_pk, at_bat_number, batter)
+k_abs <- jv_data %>%
+  filter(events %in% c("strikeout", "strikeout_double_play")) %>% distinct(game_date, game_pk, at_bat_number, batter)
 
-k_seqs <- k_abs %>% inner_join(jv_data, by = c("game_date","game_pk","at_bat_number","batter")) %>% filter(!is.na(pitch_name)) %>%
-  arrange(game_date, game_pk, at_bat_number, pitch_number) %>%
+k_seqs <- k_abs %>% inner_join(jv_data, by = c("game_date","game_pk","at_bat_number","batter"))
+
+k_seqs <- k_seqs %>% filter(!is.na(pitch_name)) %>% arrange(game_date, game_pk, at_bat_number, pitch_number) %>%
   group_by(game_date, game_pk, at_bat_number) %>% mutate(pitch_in_ab = row_number() ) %>% ungroup()
 
 
@@ -36,12 +38,12 @@ tsne_df$cluster <- factor(km$cluster)
 k_strings$cluster <- factor(km$cluster)
 
 ggplot(tsne_df, aes(x = x, y = y, color = cluster)) +
-  geom_point(size = 3, alpha = 0.85) +
-  labs(title = "tsne and k-means for JV strikeout seq", x = "tsne dim1", y = "tsne dim2", color = "cluster")+
-  theme_minimal()
+  geom_point(size = 3) +
+  labs(title = "tsne and k-means for JV strikeout seq", x = "tsne dim1", y = "tsne dim2", color = "cluster")
+
 
 k_strings %>%
   group_by(cluster) %>% summarize(count = n(), avg_pitches = round(mean(n_pitches), 1), top_sequences = paste(head(sequence, 8), collapse = ", "),.groups = "drop" )
 
-ggplot(tsne_df, aes(x = x, y = y, label = sequence)) + geom_point(size=3) + geom_text(vjust = -2, size = 2) + theme_minimal()
+ggplot(tsne_df, aes(x = x, y = y, label = sequence)) + geom_point(size=3) + geom_text(vjust = -2, size = 2) + labs( x = "tsne dim1", y = "tsne dim2")
 

@@ -38,7 +38,7 @@ was he a starting pitcher?
 To understand Justin Verlander's
 
 
-In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. This is especially intriguing since we see that Verlander appears to have the fastball as his primary pitch. Not only does he  
+In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. The overwhelming theme is that Verlander appears to have the fastball as his primary pitch. However, when examening secondary pitches across count, there appears to be more activity. An interesting trend is that when verlander is "behind in the count" meaning when he has thrown a ball, he does not use his slider as often. For example, we see that when the count is 1-0, 2-0, and 3-0, Verlander defers to his curveball or changeup instead of the slider. 
 
 
 

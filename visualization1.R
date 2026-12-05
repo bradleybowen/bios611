@@ -5,8 +5,9 @@ library(ggplot2)
 jv_data <- read_csv("data/pitcher_verlander.csv")
 
 jv_data_vis1 <- jv_data %>% select(count, pitch_name)
+jv_data_vis1 <- jv_data_vis1 %>% mutate(pitch_name = recode(pitch_name, "4-Seam Fastball" = "Fastball"))
+jv_data_vis1 <- jv_data_vis1 %>% filter(pitch_name != "NA")
 
-jv_data_vis1 <- jv_data %>% filter(pitch_name != "NA")
 
 #adapting code from class and my hw
 
@@ -79,10 +80,8 @@ line_data <- rbind(
 
 
 
-
 plot <- (ggplot(rank_pitch_counts) +
-           geom_rect(aes(xmin=count_to_x(count)-0.35, xmax=count_to_x(count)+0.35, ymin=rank-0.45, ymax=rank+0.45, fill=pitch_name), show.legend = FALSE) +
-           geom_text(aes(x=count_to_x(count), y=rank, label=pitch_name)) +
+           geom_point(aes(x = count_to_x(count),y = rank, fill = pitch_name), shape = 21, size = 23, color = "black", show.legend = FALSE) +           
            geom_segment(data = line_data_00_01, aes(x=0.35, xend=0.65, y = rank.x, yend = rank.y, color= pitch_name), show.legend = FALSE) +
            geom_segment(data= line_data_01_02, aes(x = 1.35, xend =1.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend = FALSE) +
            geom_segment(data= line_data_02_10, aes(x = 2.35, xend = 2.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend = FALSE) +
@@ -93,11 +92,12 @@ plot <- (ggplot(rank_pitch_counts) +
            geom_segment(data = line_data_12_21, aes(x =7.35, xend = 7.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend= FALSE) +
            geom_segment(data = line_data_21_22, aes(x =8.35, xend =8.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend = FALSE) +
            geom_segment(data = line_data_22_32, aes(x=9.35, xend =9.65, y = rank.x, yend= rank.y, color = pitch_name), show.legend = FALSE) +
-           ylim(0,7) +
-           scale_y_reverse(breaks = 1:6) +
+           scale_y_reverse(breaks = 1:6, limits = c(5.2, 0.8)) +
+           geom_text(aes(x=count_to_x(count), y=rank, label=pitch_name), size = 3.8) +
            scale_x_continuous(breaks=0:10, labels=c("0-0","0-1","0-2","1-0","2-0","3-0","1-1","1-2","2-1","2-2","3-2")) +
-           labs(x="count", y="rank", title="pitch name rankings by count for JV "))
+           labs(x="count", y="rank", title="pitch name rankings by count for JV "))+ theme_minimal()
 
 
-ggsave("figures/visualization1.png", plot)
+
+ggsave("figures/visualization1.png", plot,width = 11, height = 6)
 
