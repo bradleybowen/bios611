@@ -38,9 +38,29 @@ was he a starting pitcher?
 To understand Justin Verlander's
 
 
-In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. The overwhelming theme is that Verlander appears to have the fastball as his primary pitch. However, when examening secondary pitches across count, there appears to be more activity. An interesting trend is that when verlander is "behind in the count" meaning when he has thrown a ball, he does not use his slider as often. For example, we see that when the count is 1-0, 2-0, and 3-0, Verlander defers to his curveball or changeup instead of the slider. 
+In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. In baseball, the count is defined as balls-strikes, where 1-2 indicates 1 ball and 2 strikes in an at bat. The overwhelming theme is that Verlander appears to have the fastball as his primary pitch. However, when examening secondary pitches across count, there appears to be more activity. An interesting trend is that when verlander is "behind in the count" meaning when he has thrown more balls than strikes, he does not use his slider as often. For example, we see that when the count is 1-0, 2-0, and 3-0, Verlander defers to his curveball or changeup instead of the slider. This is particularly interesting as the changup is one of Verlander's least utilized pitches. Addiionally, it is also evident that Verlander utilizes his sweeper more often when he is "ahead in the count" (when he has thrown more strikes in the count) and often when the count is even. Notice it is his second most used pitch when the count ia 0-1, 0-2, and 1-2.
 
 
+In this visualization, we see Justin Verlander's pitch repitoir and where the location of the pitches end up. Major League Baseball measures where the baseball crosses home plate. In this visualization, I overlayed a typical MLB strike zone to demonstrate where the ball ends up relative to the batter. In this visualization, we see that Verlander scatters his fastball across the zone and appears to throw more above the strike compared to below the strike zone. For his changeup, he does not appear to throw it ofen. With regards to the strike zone, he appears to often throw this pitch to the outside corner (the left side of the zone) most frequently. For the curveball, this appears to be the slowest pitch Verlander throws. Here, we see that he rarely throws this pitch high on the right side of the zone, and also does not throw the pitch low on the left hand side of the plate. This appears that he is trying to fool the hitter into swinging at a low inside pitch or a high outside pitch. For his slider, he appears to throw very few pitches on the outside part of the plate, but overwhelmingly throws on the inside of the plate and below the zone. Lastly, his sweeper was the most dramatic as Verlander seemed to not throw this pitch in the strike zone much. It appears that the majority of those pitches land outside the zone either above or on the right side. 
+
+The behavior of particular pitches to be thrown high outside and low inside seems to be an interesting trend. I further investigate this in my report. 
+
+
+In this visualization, we see where the hitters that made contact with the ball landed or fielded. In the case that a baseball was a homerun, the location of where the ball landed is recorded. For batted balls that are fielded, the location of where the ball was touched by a fielder was recorded. The graph shows the final location of the baseball based on the handedness of the batter. Based on the visualization, it appears that left handed batters tended to hit the balls towards the right side of the outfield. Additionally, there appears to be clusters of balls hit in the infield to the first and second basemen. For left handed batters, it appears that they most often got a hit when the ball was hit along the right field foul line. 
+
+For right handed batters, they generally hit the ball evenly across the outfield, but most of the homeruns occurred in left field. The infield trend appears to be mirrored for right handed batters. The majority of outs in the infield occurred at shortstop and third base. It is also important to acknowledge that there were several outs near second base that appear to be fielded on the second base side. 
+
+For both handedness of the batter, balls that were fielded out of play (foul) appeared to be mirrored also. Left handed batters had many of their foul balls fielded on the left side, while the right handed batters were often fielded on the right side. 
+
+Overall, this visualization also demonstrates the skill of Justin Verlander as he recorded a majority of outs in this visualization. 
+
+
+
+
+
+The next visualization demonstrates how Justin Verlander throws his pitches in a game. In this example 
+
+The average pitch speed was: 
 
 
 "2025-09-06" "2025-09-12" "2025-09-17" "2025-09-22" "2025-09-27"
