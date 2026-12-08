@@ -19,7 +19,7 @@ plot3 <- geom_baseball(league = "MLB") + geom_point(data = data_for_field, aes(x
   theme(panel.grid = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), axis.title = element_blank()) +
   labs(title = "Ball locations for contact events by batter handedness", color = "Contact event")
   
-ggsave("figures/visualization3.png", plot3)
+ggsave("figures/visualization3.png", plot3, width=10, height=5)
 
 
 #citation: https://ggplot2.tidyverse.org/reference/ggtheme.html

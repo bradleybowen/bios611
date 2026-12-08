@@ -1,5 +1,5 @@
 ---
-title: "Final Report"
+title: "Analysis of Pitch Trends of Major League Baseball Pither Justin Verlander"
 output: html_document
 date: "2026-11-29"
 ---
