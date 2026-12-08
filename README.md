@@ -4,7 +4,7 @@
 
 Hi, this is my 611 Data Science Project!
 
-## Project Goals/Summary:
+## Project goals/summary:
 In this project, I examine trends of Justin Verlander's pitch selection and pitch sequencing during September 2025 MLB season. The focus of this project is strikeouts and whether similar pitch sequences emerge in these specific at bats. For the methods, I developed a character string to encode information about the pitch sequence. Sequences include the pitch type (Fastball, curveball, etc.), horizontal location (inside, outside), and vertical location (high, low, etc.). The strings were compared using t-SNE and visualized to identify groupings.
 
 ## Dataset:
@@ -45,5 +45,5 @@ Note: To clean the repository, type `make` into the Terminal and run it. Followi
 
 This will render the final report. In the files tab in RStudio, open the file `Final_Report.html` that was generated. This has the final report and text for the analysis. 
 
-## Additional Information:
+## Additional information:
 For any questions, please email bbowen07@unc.edu. 
