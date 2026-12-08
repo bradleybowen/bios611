@@ -13,7 +13,7 @@ data_for_field <- jv_data_vis3 %>% mutate(stands = ifelse(stand == "L","Left","R
 
 plot3 <- geom_baseball(league = "MLB") + geom_point(data = data_for_field, aes(x = x_ft, y = y_ft, color = event_plot)) +
   facet_wrap(~ stands)+
-  annotate("segment", x = 0, y = 0, xend = -250, yend = 250)+
+  annotate("segment", x = 0, y = 0, xend =-250, yend =250)+
   annotate("segment",x = 0, y = 0, xend = 250, yend = 250)+ 
   theme_linedraw()+
   theme(panel.grid = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), axis.title = element_blank()) +
@@ -21,11 +21,6 @@ plot3 <- geom_baseball(league = "MLB") + geom_point(data = data_for_field, aes(x
   
 ggsave("figures/visualization3.png", plot3)
 
-#geom_baseball(league = "MLB") + geom_point(data = data_for_field, aes(x = x_ft, y = y_ft, color = event_plot)) +
-#  facet_wrap(~ stand)+
- # annotate("segment", x = 0, y = 0, xend = -250, yend = 250)+
- # annotate("segment",x = 0, y = 0, xend = 250, yend = 250)+ 
- # theme(legend.position = "bottom")+ theme_classic()
 
 #citation: https://ggplot2.tidyverse.org/reference/ggtheme.html
 #citation: https://sportyr.sportsdataverse.org/

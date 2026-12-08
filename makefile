@@ -8,6 +8,9 @@ clean:
 	rm -f figures/visualization2.png
 	rm -f figures/visualization3.png
 	rm -f figures/visualization4.png
+	rm -f figures/visualization5.png
+	rm -f Final_Report.html
+
 
 
 data/pitcher_verlander.csv: \
@@ -37,3 +40,17 @@ figures/visualization4.png: \
 	visualization4.R \
 	data/pitcher_verlander.csv
 	Rscript visualization4.R
+	
+figures/visualization5.png: \
+	tsneanddistance.R \
+	data/pitcher_verlander.csv
+	Rscript tsneanddistance.R
+	
+	
+Final_Report.html: Final_Report.rmd \
+	figures/visualization1.png \
+	figures/visualization2.png \
+	figures/visualization3.png \
+	figures/visualization4.png \
+	figures/visualization5.png
+	R -e "rmarkdown::render('Final_Report.rmd',output_format = 'html_document')"

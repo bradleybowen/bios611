@@ -80,8 +80,7 @@ line_data <- rbind(
 
 
 
-plot <- (ggplot(rank_pitch_counts) +
-           geom_point(aes(x = count_to_x(count),y = rank, fill = pitch_name), shape = 21, size = 23, color = "black", show.legend = FALSE) +           
+plot <- (ggplot(rank_pitch_counts) +geom_point(aes(x = count_to_x(count),y = rank, fill = pitch_name), shape = 21, size = 23, color = "black", show.legend = FALSE) +           
            geom_segment(data = line_data_00_01, aes(x=0.35, xend=0.65, y = rank.x, yend = rank.y, color= pitch_name), show.legend = FALSE) +
            geom_segment(data= line_data_01_02, aes(x = 1.35, xend =1.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend = FALSE) +
            geom_segment(data= line_data_02_10, aes(x = 2.35, xend = 2.65, y = rank.x, yend = rank.y, color = pitch_name), show.legend = FALSE) +
@@ -95,7 +94,7 @@ plot <- (ggplot(rank_pitch_counts) +
            scale_y_reverse(breaks = 1:6, limits = c(5.2, 0.8)) +
            geom_text(aes(x=count_to_x(count), y=rank, label=pitch_name), size = 3.8) +
            scale_x_continuous(breaks=0:10, labels=c("0-0","0-1","0-2","1-0","2-0","3-0","1-1","1-2","2-1","2-2","3-2")) +
-           labs(x="count", y="rank", title="pitch name rankings by count for JV "))+ theme_minimal()
+           labs(x="Count", y="Rank", title="Pitch Frequency by Count for Justin Verlander"))+ theme_minimal()
 
 
 
