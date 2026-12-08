@@ -14,11 +14,10 @@ Major League Baseball is considered “America’s pastime” for its longstandi
 
 ## Justin Verlander
 
-In my analysis, I focus on the pitcher Justin Verlander. Verlander was a right handed pitcher who played for the Detriot Tigers for 14 seasons, Houston Astros for one season, New York Mets for one season, and retired with the San Francisco Giants in 2025. For a pitcher, his career was extensive in MLB, spanning 20 years, and was further recognized through his three Cy Young awards, 2006 Rookie of the Year, and 2011 overall MVP award. 
+In my analysis, I focus on the pitcher Justin Verlander. Verlander was a right handed pitcher who played for the Detriot Tigers for 14 seasons, Houston Astros for one season, New York Mets for one season, and retired with the San Francisco Giants in 2025. For a pitcher, his career was extensive in MLB, spanning 20 years, and was further recognized through his three Cy Young awards, 2006 Rookie of the Year, and 2011 overall MVP award (ESPN). 
 
-https://www.espn.com/mlb/player/bio/_/id/6341/justin-verlander
 
-Justin Verlander was also well renowned for his consistent repertoire of pitches. Over his nearly 20 years playing in Major League Baseball, he frequently utilized a four-seam fastball, slider, curveball, changeup, and sweeper. This is fairly uncommon in MLB since players adapt their pitch arsenals across the years to introduce new styles. Since Verlander utilized the same pitch types, I wanted to explore to see if there were any patterns or characteristics in how Verlander utilized his pitches in sequence. Specifically, I want to understand if there are common patterns when he pitched a strikeout. For example, did he pitch many fastballs? Were they inside or outside of the plate? Did he often throw the same pitch back-to-back? Numerous questions can be investigated by understanding his pitch sequences.
+Justin Verlander is also well renowned for his consistent repertoire of pitches. Over his nearly 20 years playing in Major League Baseball, he frequently utilized a four-seam fastball, slider, curveball, changeup, and sweeper (Adler). This is fairly uncommon in MLB since players adapt their pitch arsenals across the years to introduce new styles. Since Verlander utilized the same pitch types, I wanted to explore to see if there were any patterns or characteristics in how Verlander utilized his pitches in sequence. Specifically, I want to understand if there are common patterns when he pitched a strikeout. For example, did he pitch many fastballs? Were they inside or outside of the plate? Did he often throw the same pitch back-to-back? Numerous questions can be investigated by understanding his pitch sequences.
 
 
 In this analysis, I refer to a pitch sequence as a list of pitches and their corresponding information for a single at-bat in a game. It is important to note that it a sequence of pitches may not have the same length since at-bats can vary in the number of pitches thrown. 
@@ -26,7 +25,7 @@ In this analysis, I refer to a pitch sequence as a list of pitches and their cor
 
 ## The Data
 
-Data for this analysis comes from baseballR, which is data from Major League Baseball sourced from baseballsavant.mlb.com, Baseball-Reference.com, and FanGraphs.com. The data contains 111,477 rows of pitch-by-pitch data from September of the 2025 MLB season. September is an ideal month to examine players since they are competing for a playoff spot and feature some of the most competitive games. Available data provides metrics for every pitch including variables such as pitch type, speed, movement, as well as the batter and pitcher. The full dataset was filtered for Justin Verlander and contained 480 pitches from across five games in September 2025. Games Verlander pitched included September 6th, 12th, 17th, 22nd, and 29th. 
+Data for this analysis comes from baseballR, which is data from Major League Baseball sourced from baseballsavant.mlb.com, Baseball-Reference.com, and FanGraphs.com (Petti and Gilani). The data contains 111,477 rows of pitch-by-pitch data from September of the 2025 MLB season. September is an ideal month to examine players since they are competing for a playoff spot and feature some of the most competitive games. Available data provides metrics for every pitch including variables such as pitch type, speed, movement, as well as the batter and pitcher. The full dataset was filtered for Justin Verlander and contained 480 pitches from across five games in September 2025. Games Verlander pitched included September 6th, 12th, 17th, 22nd, and 29th. 
 
 
 ## Introductory Analysis
@@ -36,7 +35,7 @@ I first developed initial visualizations to understand of Justin Verlander's pit
 
 ![Visualization 1: Pitch frequency across differnt ball-strike counts for Justin Verlander for September 2025.](figures/visualization1.png)
 
-
+<br>
 
 In this initial visualization, we see the frequency of Justin Verlander's pitches based on the count to the batter. In baseball, the count is defined as balls-strikes, where 1-2 indicates 1 ball and 2 strikes in an at bat. The overwhelming theme is that Verlander appears to use his fastball as his primary pitch. However, when examining secondary pitches across count, there appears to be a greater variety. An interesting trend is that when Verlander is "behind in the count" (meaning when he has thrown more balls than strikes), he does not use his slider as often. For example, we see that when the count is 1-0, 2-0, and 3-0, Verlander defers to his curveball or changeup instead of the slider. This is particularly interesting as the changup is one of Verlander's least utilized pitches. Additionally, it is also evident that Verlander utilizes his sweeper more often when he is "ahead in the count" (when he has thrown more strikes in the count) and often when the count is even. Notice it is his second most used pitch when the count ia 0-1, 0-2, and 1-2.
 
@@ -47,7 +46,7 @@ In this initial visualization, we see the frequency of Justin Verlander's pitche
 <br>
 
   
-In this visualization, we see Justin Verlander's pitch repitoir and where the location of the pitches end up. Major League Baseball measures where the baseball crosses home plate. In this visualization, I overlayed a typical MLB strike zone to demonstrate where the ball ends up relative to the batter. In this visualization, we see that Verlander scatters his fastball across the zone and appears to throw more above the strike compared to below the strike zone. For his changeup, he does not appear to throw it ofen. With regards to the strike zone, he appears to often throw this pitch to the outside corner (the left side of the zone) most frequently. For the curveball, this appears to be the slowest pitch Verlander throws. Here, we see that he rarely throws this pitch high on the right side of the zone, and also does not throw the pitch low on the left hand side of the plate. This appears that he is trying to fool the hitter into swinging at a low inside pitch or a high outside pitch. For his slider, he appears to throw very few pitches on the outside part of the plate, but overwhelmingly throws on the inside of the plate and below the zone. Lastly, his sweeper was the most dramatic as Verlander seemed to not throw this pitch in the strike zone frequently. It appears that the majority of those pitches land outside the zone either above or on the right side. 
+In this visualization, we see Justin Verlander's pitch repitoir and where the location of the pitches end up. Major League Baseball measures where the baseball crosses home plate. In this visualization, I overlayed a typical MLB strike zone to demonstrate where the ball ends up relative to the batter (Boyle). In this visualization, we see that Verlander scatters his fastball across the zone and appears to throw more above the strike compared to below the strike zone. For his changeup, he does not appear to throw it ofen. With regards to the strike zone, he appears to often throw this pitch to the outside corner (the left side of the zone) most frequently. For the curveball, this appears to be the slowest pitch Verlander throws. Here, we see that he rarely throws this pitch high on the right side of the zone, and also does not throw the pitch low on the left hand side of the plate. This appears that he is trying to fool the hitter into swinging at a low inside pitch or a high outside pitch. For his slider, he appears to throw very few pitches on the outside part of the plate, but overwhelmingly throws on the inside of the plate and below the zone. Lastly, his sweeper was the most dramatic as Verlander seemed to not throw this pitch in the strike zone frequently. It appears that the majority of those pitches land outside the zone either above or on the right side. 
 
 ![Visualization 3: Justin Verlander batter-opponent hit locations on typical baseball field.](figures/visualization3.png)
 
@@ -69,19 +68,13 @@ The final visualization demonstrates how Justin Verlander throws his pitches in 
 
 Patterns in the visualization motivate further exploration of Verlander's pitch sequences. For example, we see that there are several times where he throws pitches back-to-back including his fastball and slider. Additionally, there appears to be instances where there are "clusters" as he throws the same pitch often, potentially within an at bat. For example, there are tight groupings of fastballs, sweepers, and sliders. His curveball and changeup appear to be more scattered. Finally, we see that the pitch speed within each pitch type is fairly consistent. However, there do appear to be short periods where he is throwing a group of pitches faster or slower. For example, there is a group of sliders that appear to be much faster than the rest. In my analysis, I further explore this concept of pitch sequencing. 
 
-https://billpetti.github.io/baseballr/
 
-
-
-
-https://www.mlb.com/news/justin-verlander-return-to-form-breakdown
 
 ## Pitch Sequence Analysis
 
-In this section, I attempt to further understand if Justin Verlander throws similar pitch sequences in order to strike out batters. For this analysis, I selected at bats for Verlander where the outcome was a strikeout. I ordered the pitches for each at bat by utilizing at bat variables and pitch counts. Every sequence of pitches was treated as a series and I evaluated them through Levenshtein distance. Through the use of character substitutions, swaps, insertions, and deleting, the Levenshtein distance can provide information on the similarity of sequences of characters. In this case, this is exactly what I want to accomplish. Smaller distances may provide an indication of similarities between pitch sequences of pitch type and location across Verlander's strikeouts. 
+In this section, I attempt to further understand if Justin Verlander throws similar pitch sequences in order to strike out batters. For this analysis, I selected at bats for Verlander where the outcome was a strikeout. I ordered the pitches for each at bat by utilizing at bat variables and pitch counts. Every sequence of pitches was treated as a series and I evaluated them through Levenshtein distance. Through the use of character substitutions, swaps, insertions, and deleting, the Levenshtein distance can provide information on the similarity of sequences of characters. In this case, this is exactly what I want to accomplish. Smaller distances may provide an indication of similarities between pitch sequences (including pitch type and location) across Verlander's strikeouts. 
 
 After computing the Levenshtein distance, I utilized t-SNE for dimensional reduction in order to visualize the distances. Therefore, sequences of strikeouts that are more similar should be grouped together, allowing me to analyze trends and similarities between pitch sequences. 
-
 
 
 To utilize the Levenshtein distance, I needed to code all pitch information into a single character to allow  me to compare full sequences of at bats. I coded the pitch names in the following way:
@@ -145,3 +138,22 @@ Using the Levinstein distances for pitch sequences with pitch type, horiztonal l
 For future work, I would further consider handedness of the batter. Based on the spray chart in the initial analysis, it appeared that there were different trends of where the ball was hit based on whether the batter was left or right handed. It would be interesting if Verlander alters his pitch sequence approach for these different batter types. Also, I am curious to see if the conclusions would be further supported by other months or a full season. It would be interesting to determine if this is a common trend for Verlander. 
 
 ## Citations
+
+Boyle, Wayne. "The Universal Strike Zone." Baseball Prospectus, 26 June 2018, www.baseballprospectus.com/news/article/40891/prospectus-feature-the-universal-strike-zone/.
+
+"Justin Verlander Biography." ESPN, www.espn.com/mlb/player/bio/_/id/6341/justin-verlander. 
+
+Adler, David. "How Verlander is Defying Age." MLB.com, 4 May 2022, www.mlb.com/news/justin-verlander-return-to-form-breakdown.
+
+Petti, Bill, and Gilani, Saiem. (2026). baseballR. https://billpetti.github.io/baseballr/.
+
+
+
+Code Citations:
+
+Albert, Jim. "Spray Charts Using the sportyR Package." Exploring Baseball Data with R. baseballwithr.wordpress.com/2021/04/.
+
+"Complete Themes." ggplot2, ggplot2.tidyverse.org/reference/ggtheme.html.
+
+"sportyR." 2020, sportyr.sportsdataverse.org/.
+
