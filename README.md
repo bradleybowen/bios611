@@ -1,6 +1,6 @@
 
-### Pitch Trends of MLB Pitcher Justin Verlander
-### Bradley Bowen
+# Pitch Trends of MLB Pitcher Justin Verlander
+# Bradley Bowen
 
 Hi, this is my 611 Data Science Project!
 
