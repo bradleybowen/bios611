@@ -20,8 +20,6 @@ probs <- jv_data_vis1 %>% inner_join(count_totals, by = "count") %>% group_by(pi
 
 rank_pitch_counts <- probs %>% select(-p, -total)
 
-#come back later to add in na value if necessary, i dont know
-
 pitch_order <- rank_pitch_counts %>% group_by(pitch_name) %>% summarize(mr = mean(rank), .groups = "drop") %>%
   arrange(mr) %>% `[[`("pitch_name")
 
@@ -94,7 +92,7 @@ plot <- (ggplot(rank_pitch_counts) +geom_point(aes(x = count_to_x(count),y = ran
            scale_y_reverse(breaks = 1:6, limits = c(5.2, 0.8)) +
            geom_text(aes(x=count_to_x(count), y=rank, label=pitch_name), size = 3.8) +
            scale_x_continuous(breaks=0:10, labels=c("0-0","0-1","0-2","1-0","2-0","3-0","1-1","1-2","2-1","2-2","3-2")) +
-           labs(x="Count", y="Rank", title="Pitch Frequency by Count for Justin Verlander"))+ theme_minimal()
+           labs(x="Count", y="Rank", title="Pitch frequency by at-bat count for Justin Verlander"))+ theme_minimal()
 
 
 

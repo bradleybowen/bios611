@@ -11,6 +11,8 @@ k_seqs <- k_abs %>% inner_join(jv_data, by= c("game_date", "game_pk","at_bat_num
 k_seqs <- k_seqs %>% filter(!is.na(pitch_name)) %>% arrange(game_date, game_pk, at_bat_number, pitch_number) %>%
   group_by(game_date, game_pk, at_bat_number) %>% mutate(pitch_in_ab = row_number() ) %>% ungroup()
 
+#ADAPTED CLASS CODE :)
+
 k_seqs <- k_seqs %>%
   mutate(vert = case_when(zone %in% c(1,2,3) ~ "U", zone %in% c(4,5,6)~ "M", zone %in% c(7,8,9) ~ "D", zone %in% c(11,12)~ "H",zone %in% c(13,14)~ "L"))
 
@@ -49,5 +51,5 @@ tsne_final_vis <- ggplot(tsne_df, aes(x = x, y = y, label = sequence)) + geom_po
  ylim(-25, 25) +
   theme_minimal()
 
-ggsave("figures/visualization5.png", tsne_final_vis, width=9, height =5)
+ggsave("figures/visualization5.png", tsne_final_vis, width=7, height =5)
 
