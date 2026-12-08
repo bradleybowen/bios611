@@ -1,5 +1,5 @@
 ---
-title: "Analysis of Pitch Trends of Major League Baseball Pither Justin Verlander"
+title: "Analysis of Pitch Trends of MLB Pitcher Justin Verlander"
 output: html_document
 date: "2026-11-29"
 ---
@@ -70,7 +70,7 @@ https://billpetti.github.io/baseballr/
 
 
 
-I first conducted initial visualizations ensure that pitch trends were 
+I first generated initial visualizations to gain a better understanding of Justin Verlander's pitch arsenal and determine if there are initial trends that could inform the analysis.
 
 
 https://www.mlb.com/news/justin-verlander-return-to-form-breakdown
@@ -103,13 +103,6 @@ Below is how I classified the pitches:
 | 7 | 8 | 9 | **Down** (within strike zone) |
 | 13 | — | 14 | **Low** (outside strike zone) |
 
-11   12 <- High (outside strike zone)
-
-1  2  3 <- Upper (within strike zone)
-4  5  6 <- Middle (within strike zone)
-7  8  9 <- Down (within strike zone)
-
-13   14 <- Low (outside strike zone)
 
 Since the above coding only provides vertical information on the pitch, I wanted to also include the horiztonal location of the pitch in my sequence. Horizontal location of a pitch is especially important as we can understand whether the pitch was inside part of the plate (the right side of the zone) or the outside portion (left side of the zone). The data from baseballR provides a variable where above zero the pitch crossed home plate on the outside and below zero the pitch crossed inside. In my sequences, I denoted this as inside (I) and outside (O).
 
@@ -144,6 +137,6 @@ Using the Levinstein distances for pitch sequences with pitch type, horiztonal l
 - When Verlander throws fastball-heavy sequences, he tends to not change vertical location, but alters the horizontal location of the pitch (inside/outside). 
 
 
-For future work, I would further consider handedness of the batter. Based on the spray chart in the initial analysis, it appeared that there were different trends of where the ball was hit based on whether the batter was left or right handed. It would be interesting if Verlander alters his pitch sequence approach for these different batter types. Also, I am curious to see if he
+For future work, I would further consider handedness of the batter. Based on the spray chart in the initial analysis, it appeared that there were different trends of where the ball was hit based on whether the batter was left or right handed. It would be interesting if Verlander alters his pitch sequence approach for these different batter types. Also, I am curious to see if the conclusions would be further supported by other months or a full season. It would be interesting to determine if this is a common trend for Verlander. 
 
 ## Citations
