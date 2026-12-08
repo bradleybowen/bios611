@@ -49,5 +49,5 @@ tsne_final_vis <- ggplot(tsne_df, aes(x = x, y = y, label = sequence)) + geom_po
  ylim(-25, 25) +
   theme_minimal()
 
-ggsave("figures/visualization5.png", tsne_final_vis, width=5, height =5)
+ggsave("figures/visualization5.png", tsne_final_vis, width=9, height =5)
 

@@ -1,4 +1,4 @@
-Hi, this is my 611 Data Science Project: Analysis of Pitch Trends of MLB Pitcher Justin Verlander
+Hi, this is my 611 Data Science Project: Pitch Trends of MLB Pitcher Justin Verlander
 
 In this project, I analyze MLB player Justin Verlander's pitch data from September 2025. Specifically, I analyze general pitch trends and examine sequences 
 
@@ -23,12 +23,14 @@ This will build the Docker container and install all specified R packages.
 ```
 setwd("~/work")
 ```
-This will set the correct working directory. You can check to ensure you are in the correct directory by running getwd(). 
+This will set the correct working directory. You can check to ensure you are in the correct directory by running `getwd()`. 
 
 6. Next, in RStudio, navigate to the Terminal tab (beside of the Console tab) and type:
 ```
 make Final_Report.html
 ```
+Note: To clean the repository, type `make` into the Terminal, then type `make Final_Report.html`.
+
 This will render the final report. In the files tab in RStudio, open the file `Final_Report.html` that was generated. This has the final report and text for the analysis. 
 
 For any questions, please email bbowen07@unc.edu. 
