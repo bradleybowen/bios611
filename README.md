@@ -27,7 +27,7 @@ bash start.sh
 ```
 This will build the Docker container and install all specified R packages.
 
-3. Once you have successfully run start.sh file, then open your browser and navigate to https://localhost:8787. This should open an RStudio window. 
+3. Once you have successfully run start.sh file, then open your browser and navigate to http://localhost:8787. This should open an RStudio window. 
 
 4. When prompted for a username and password, type the username: `rstudio` and the password: `rstudio`. 
 
