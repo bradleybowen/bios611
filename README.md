@@ -22,7 +22,7 @@ This is a Dockerized project. You can start this project on mac or linux machine
 
 ```
 git clone https://github.com/bradleybowen/bios611.git
-cd 611project
+cd bios611
 bash start.sh
 ```
 This will build the Docker container and install all specified R packages.
